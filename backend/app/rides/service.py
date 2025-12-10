@@ -503,8 +503,6 @@ def search_rides(db: Session, search_params: RideSearch, exclude_booked_by_user_
     booked_ride_ids = set()
     blocked_trip_ids = set()
     if exclude_booked_by_user_id:
-        from app.auth.models import Booking, User
-        
         # Get booked rides
         booked_ride_ids = {b.ride_id for b in db.query(Booking).filter(
             Booking.passenger_id == exclude_booked_by_user_id,
